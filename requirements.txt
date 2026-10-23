@@ -1,0 +1,11 @@
+Flask
+Flask-WTF
+WTForms
+email-validator
+bcrypt
+opencv-python
+mediapipe
+numpy
+pygame
+pandas
+matplotlib

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Focus Forge | Welcome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+        }
+        h1 {
+            color: #3157c8;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+        a {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 10px;
+            background: #3157c8;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+        a:hover {
+            background: #2343a0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Focus Forge</h1>
+        <h2>Build your focus. Track your progress.</h2>
+        <p>
+            Monitor your study sessions, improve concentration
+            and build better study habits with Focus Forge.
+        </p>
+
+        <a href="{{ url_for('register') }}">Create Account</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    </div>
+</body>
+</html>

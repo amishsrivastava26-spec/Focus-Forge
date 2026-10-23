@@ -1,0 +1,12 @@
+
+__pycache__/
+*.py[cod]
+
+learning_files_backup/
+
+focus.db
+information.db
+
+.venv/
+venv/
+.env
