@@ -5,11 +5,13 @@
     <title>Focus Forge | Register</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+/* Page layout and background styling */
         body {
             font-family: Arial, sans-serif;
             background: #f4f6fb;
             padding: 40px 20px;
         }
+/* Centered registration card container */
         .container {
             background: white;
             max-width: 400px;
@@ -31,6 +33,7 @@
             padding: 11px;
             margin-top: 6px;
         }
+/* Submit button styling */
         input[type="submit"] {
             background: #3157c8;
             color: white;
@@ -48,16 +51,18 @@
     </style>
 </head>
 <body>
+<!-- Main Registration Card Wrapper -->
     <div class="container">
+<!-- Page Header -->
         <h1>Create Account</h1>
         <p>Join Focus Forge and start tracking your focus.</p>
-
+<!-- Flash Validation & Status Messages -->
         {% with messages = get_flashed_messages() %}
             {% for message in messages %}
                 <p class="message">{{ message }}</p>
             {% endfor %}
         {% endwith %}
-
+<!-- New User Registration Form -->
         <form method="POST">
             {{ form.hidden_tag() }}
 
@@ -72,7 +77,7 @@
 
             {{ form.submit() }}
         </form>
-
+<!-- Navigation Links (Login & Home) -->
         <p>Already have an account?
             <a href="{{ url_for('login') }}">Login here</a>
         </p>
