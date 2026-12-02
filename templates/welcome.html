@@ -1,16 +1,21 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Focus Forge - Smart Study Focus and Productivity Tracker">
     <title>Focus Forge | Welcome</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <style>
+/* Landing page background and alignment */
         body {
             font-family: Arial, sans-serif;
             background: #f4f6fb;
             text-align: center;
             padding: 80px 20px;
         }
+/* Main welcome card container */
         .container {
             background: white;
             max-width: 500px;
@@ -18,6 +23,7 @@
             padding: 40px;
             border-radius: 15px;
         }
+/* Brand title and description typography */
         h1 {
             color: #3157c8;
         }
@@ -25,6 +31,7 @@
             color: #555;
             line-height: 1.6;
         }
+/* Primary call-to-action buttons (Login / Register) */
         a {
             display: inline-block;
             padding: 12px 22px;
@@ -40,13 +47,17 @@
     </style>
 </head>
 <body>
+<!-- Main Landing Card Container -->
     <div class="container">
+<!-- Brand Title and Tagline -->
         <h1>Focus Forge</h1>
+<!-- Application Overview Description -->
         <h2>Build your focus. Track your progress.</h2>
         <p>
             Monitor your study sessions, improve concentration
             and build better study habits with Focus Forge.
         </p>
+<!-- Primary Navigation Actions (Login & Register) -->
 
         <a href="{{ url_for('register') }}">Create Account</a>
         <a href="{{ url_for('login') }}">Login</a>
