@@ -74,6 +74,7 @@ def run_session_in_background(subject, duration, user_id, mode, break_duration):
                     'Could not start the webcam. Check the camera and try again.'
                 )
     except Exception:
+        app.logger.exception('Study session failed with an unexpected error.')
         if mode == 'pomodoro':
             print('Pomodoro timer stopped because something went wrong.')
             session_status['message'] = 'The Pomodoro timer could not finish.'

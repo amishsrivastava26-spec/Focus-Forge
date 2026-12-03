@@ -22,7 +22,8 @@ def daily_focus_graph(user_id):
         sessions["Date"] = sessions["Start_time"].dt.date
         daily_focus = sessions.groupby("Date")["Focus_minutes"].sum()
 
-        axis.plot(daily_focus.index.astype(str), daily_focus.values, marker="o")
+        axis.bar(daily_focus.index.astype(str), daily_focus.values, color="#4f7cff")
+        axis.set_ylim(bottom=5)
         axis.set_title("Daily Focus")
         axis.set_xlabel("Date")
         axis.set_ylabel("Focus Minutes")
