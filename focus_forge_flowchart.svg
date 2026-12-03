@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1440" viewBox="0 0 1000 1440">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#52627a"/></marker>
+    <style>
+      .title{font:700 34px Arial,sans-serif;fill:#172554}.sub{font:18px Arial,sans-serif;fill:#52627a}
+      .node{fill:#eef4ff;stroke:#4775d1;stroke-width:3}.action{fill:#e8f7f1;stroke:#28936d;stroke-width:3}
+      .decision{fill:#fff4d9;stroke:#d39116;stroke-width:3}.error{fill:#fff0f0;stroke:#ce5b5b;stroke-width:3}
+      .end{fill:#e9e6ff;stroke:#7563c7;stroke-width:3}.label{font:600 20px Arial,sans-serif;fill:#1f2937;text-anchor:middle;dominant-baseline:middle}
+      .small{font:16px Arial,sans-serif;fill:#475569;text-anchor:middle}.line{fill:none;stroke:#52627a;stroke-width:3;marker-end:url(#arrow)}
+      .tag{font:700 16px Arial,sans-serif;fill:#334155}
+    </style>
+  </defs>
+  <rect width="1000" height="1440" fill="#ffffff"/>
+  <text x="500" y="58" class="title" text-anchor="middle">Focus Forge — Study Session Flowchart</text>
+  <text x="500" y="91" class="sub" text-anchor="middle">How the app checks inputs, runs a session, and reports the result</text>
+
+  <!-- Main vertical path -->
+  <rect x="365" y="125" width="270" height="66" rx="33" class="end"/><text x="500" y="158" class="label">Start</text>
+  <path d="M500 191 V225" class="line"/>
+  <polygon points="500,225 650,285 500,345 350,285" class="decision"/><text x="500" y="285" class="label">Logged in?</text>
+  <path d="M500 345 V385" class="line"/><text x="516" y="370" class="tag">Yes</text>
+  <rect x="365" y="385" width="270" height="76" rx="14" class="node"/><text x="500" y="423" class="label">Choose subject and</text><text x="500" y="448" class="small">session length</text>
+  <path d="M500 461 V495" class="line"/>
+  <polygon points="500,495 650,555 500,615 350,555" class="decision"/><text x="500" y="555" class="label">Inputs valid?</text>
+  <path d="M500 615 V655" class="line"/><text x="516" y="640" class="tag">Yes</text>
+  <polygon points="500,655 650,715 500,775 350,715" class="decision"/><text x="500" y="715" class="label">Session mode?</text>
+  <path d="M500 775 V815" class="line"/><text x="516" y="800" class="tag">Webcam / Pomodoro</text>
+  <rect x="325" y="815" width="350" height="78" rx="14" class="action"/><text x="500" y="851" class="label">Run selected focus session</text><text x="500" y="877" class="small">Webcam checks focus; Pomodoro runs timer</text>
+  <path d="M500 893 V927" class="line"/>
+  <rect x="365" y="927" width="270" height="72" rx="14" class="action"/><text x="500" y="963" class="label">Save session to database</text>
+  <path d="M500 999 V1033" class="line"/>
+  <rect x="365" y="1033" width="270" height="72" rx="14" class="node"/><text x="500" y="1069" class="label">Update dashboard</text>
+  <path d="M500 1105 V1140" class="line"/>
+  <rect x="365" y="1140" width="270" height="72" rx="14" class="end"/><text x="500" y="1176" class="label">End</text>
+
+  <!-- No branches -->
+  <path d="M350 285 H185 V385" class="line"/><text x="260" y="270" class="tag">No</text>
+  <rect x="45" y="385" width="280" height="76" rx="14" class="error"/><text x="185" y="423" class="label">Show login page</text><text x="185" y="448" class="small">User signs in, then retries</text>
+  <path d="M325 423 H345" class="line"/>
+  <path d="M350 555 H185 V655" class="line"/><text x="260" y="540" class="tag">No</text>
+  <rect x="45" y="655" width="280" height="76" rx="14" class="error"/><text x="185" y="693" class="label">Show input error</text><text x="185" y="718" class="small">Choose valid values and retry</text>
+  <path d="M325 693 H340 V423 H355" class="line"/>
+
+  <rect x="40" y="1280" width="920" height="92" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="70" y="1315" class="tag">Key:</text>
+  <rect x="125" y="1298" width="24" height="24" rx="5" class="node"/><text x="160" y="1317" class="small" text-anchor="start">App step</text>
+  <polygon points="300,1298 315,1310 300,1322 285,1310" class="decision"/><text x="325" y="1317" class="small" text-anchor="start">Decision</text>
+  <rect x="470" y="1298" width="24" height="24" rx="5" class="action"/><text x="505" y="1317" class="small" text-anchor="start">Session/data action</text>
+  <rect x="715" y="1298" width="24" height="24" rx="5" class="error"/><text x="750" y="1317" class="small" text-anchor="start">Error / retry</text>
+  <text x="500" y="1352" class="small">Based on the Focus Forge flow in app.py and session_manager.py</text>
+</svg>
