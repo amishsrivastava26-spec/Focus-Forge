@@ -1,343 +1,46 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Focus Forge - Smart 
-    <title>Focus Forge | Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    
-</head>
+# Focus Forge – Real-Time Focus Monitoring System
 
-<body>
-    <div class="dashboard">
+A study tracker that helps students stay focused and see their progress.
 
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <a href="#" class="logo">
-                <span class="logo-icon">F</span>
-                <span>Focus<span class="logo-light">Forge</span></span>
-            </a>
+## Problem
 
-            <p class="menu-heading">WORKSPACE</p>
+- Distractions pull attention away.
+- Study hours are easy to forget.
+- Study patterns are hard to spot without tracking them.
 
-            <div class="navigation">
-                <a href="#overview" class="nav-link active">Dashboard</a>
-                <a href="#session" class="nav-link">Focus Sessions</a>
-                <a href="#analytics" class="nav-link">Analytics</a>
-                <a href="#achievements" class="nav-link">Achievements</a>
-            </div>
+## Features
 
-            <div class="sidebar-bottom">
-                <div class="focus-tip">
-                    <h3>Stay consistent</h3>
-                    <p>Small focused steps lead to big results.</p>
-                </div>
+- **User accounts:** register with name, email and password, then log in.
+- **Session setup:** choose a subject and a session length.
+- **Webcam mode:** checks your face and eyes to track focus.
+  - Focus time counts only while your face is visible and eyes are open.
+  - The timer pauses if you look away or close your eyes.
+  - An alarm can sound if you are away too long.
+- **Pomodoro mode:** study for 25–180 minutes, followed by a 1–10 minute break countdown.
+- **Dashboard:** total focus and session time, number of sessions, average focus, focus percentage, daily to yearly averages, subject summaries and graphs.
+- **Saved data:** each session stores the subject, start and end times, duration and focus time.
 
-                <a href="#settings" class="nav-link">Settings</a>
+Subjects: Python, Mathematics, Physics, Digital Design, Web Development, Other.
 
-                <div class="profile">
-                    <div class="avatar">{{ user[1][:2]|upper }}</div>
-                    <div>
-                        <strong>{{ user[1] if user else 'Student' }}</strong>
-                        <p>Focus Forge member</p>
-                        <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+## How It Works
 
-        <!-- Main dashboard -->
-        <div class="main-content" id="overview">
+1. Log in.
+2. Choose a subject and a length.
+3. Select Webcam or Pomodoro mode.
+4. Start studying.
+5. The session is saved and the dashboard updates.
 
-            <div class="topbar">
-                <div>
-                    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
-                    <h1 id="welcome-greeting" data-name="{{ user[1] }}">Hello!</h1>
-                    <p class="subtitle">
-                        Build consistency, one focused session at a time.
-                    </p>
-                </div>
+You can stop a session anytime from the dashboard, or press **Q** in the webcam window.
 
-                <div class="date-chip">
-                    <span id="current-date">Study Dashboard</span>
-                </div>
-            </div>
+## Example Result
 
-            <!-- Statistics cards -->
-            <div class="stats-grid">
+A 60-minute Mathematics session with 45 minutes of focus gives a focus rate of 75%.
 
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span class="stat-icon blue">Time</span>
-                        <span class="stat-label">TOTAL FOCUS</span>
-                    </div>
-                    <h2>{{ total_focus|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Your accumulated focus time</p>
-                </div>
+## Team Tech4Tomorrow
 
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span class="stat-icon green">Rate</span>
-                        <span class="stat-label">FOCUS RATE</span>
-                    </div>
-                    <h2>{{ focus_rate|round(1) }}<small>%</small></h2>
-                    <p class="stat-description">Focused time / session duration</p>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span class="stat-icon purple">Total</span>
-                        <span class="stat-label">SESSIONS</span>
-                    </div>
-                    <h2>{{ total_sessions }}</h2>
-                    <p class="stat-description">Total completed sessions</p>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span class="stat-icon orange">Points</span>
-                        <span class="stat-label">FORGE POINTS</span>
-                    </div>
-                    <h2>{{ forge_points }} <small>XP</small></h2>
-                    <p class="stat-description">1 point for each focus minute</p>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-top"><span class="stat-icon blue">Time</span><span class="stat-label">TOTAL SESSION TIME</span></div>
-                    <h2>{{ total_duration|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Total time spent in sessions</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top"><span class="stat-icon green">Avg</span><span class="stat-label">AVERAGE FOCUS / SESSION</span></div>
-                    <h2>{{ average_focus|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Average focused time each session</p>
-                </div>
-
-            </div>
-
-            <!-- Focus graph and session form -->
-            <div class="main-grid" id="analytics">
-
-                <div class="panel activity-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <h2>Focus Activity</h2>
-                            <p id="chart-period-description">Your focused study time over the week</p>
-                        </div>
-
-                        <select id="graph-type">
-                            <option value="weekly">Weekly focus</option>
-                            <option value="daily">Daily focus</option>
-                            <option value="monthly">Monthly focus</option>
-                            <option value="yearly">Yearly focus</option>
-                            <option value="subjects">Focus by subject</option>
-                            <option value="distribution">Focus distribution</option>
-                        </select>
-                    </div>
-
-                    <img class="matplotlib-graph" id="focus-graph"
-                        src="{{ url_for('focus_graph', graph_type='weekly') }}"
-                        alt="Weekly focus graph made with Matplotlib">
-                    <p class="chart-note">This graph is created with Matplotlib from your saved session data.</p>
-                </div>
-
-                <!-- Start session -->
-                <div class="panel session-panel" id="session">
-
-                    <div class="panel-heading">
-                        <div>
-                            <h2>Start a Session</h2>
-                            <p>Make time for what matters.</p>
-                        </div>
-                        <span class="live-dot"></span>
-                    </div>
-
-                    <form id="session-form">
-
-                        <label for="session-mode">Session type</label>
-                        <select id="session-mode" name="mode">
-                            <option value="webcam">Webcam focus session</option>
-                            <option value="pomodoro">Pomodoro timer (no webcam)</option>
-                        </select>
-
-                        <label for="subject">Choose subject</label>
-
-                        <select id="subject" name="subject">
-                            <option value="Python">Python</option>
-                            <option value="Mathematics">Mathematics</option>
-                            <option value="Physics">Physics</option>
-                            <option value="Digital Design">Digital Design</option>
-                            <option value="Web Development">Web Development</option>
-                            <option value="Other">Other</option>
-                        </select>
-
-                        <label for="duration">Study time in minutes</label>
-                        <input type="number" id="duration" name="duration"
-                            value="25" min="1" max="180" step="1">
-
-                        <p class="duration-label">Quick choices</p>
-
-                        <div class="duration-options">
-                            <button type="button"
-                                class="duration-button selected"
-                                onclick="chooseDuration(25, this)">
-                                25 min
-                            </button>
-
-                            <button type="button"
-                                class="duration-button"
-                                onclick="chooseDuration(45, this)">
-                                45 min
-                            </button>
-
-                            <button type="button"
-                                class="duration-button"
-                                onclick="chooseDuration(60, this)">
-                                60 min
-                            </button>
-                        </div>
-
-                        <div class="break-time-field" id="break-time-field">
-                            <label for="break-duration">Break time in minutes (1 to 10)</label>
-                            <input type="number" id="break-duration"
-                                name="break-duration" value="5" min="1" max="10" step="1">
-                        </div>
-
-                        <div class="monitor-info">
-                            <span class="camera-icon" id="monitor-icon">Camera</span>
-                            <div>
-                                <strong id="monitor-title">Webcam Focus Monitoring</strong>
-                                <p id="monitor-description">Focus time counts when your face is present and eyes are open.</p>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="start-button" id="start-button">
-                            Start Focus Session
-                        </button>
-
-                        <button type="button" class="start-button" id="stop-button" disabled>
-                            Stop Session
-                        </button>
-
-                        <p id="session-message" class="session-message">
-                            Select a subject and session duration.
-                        </p>
-                        <p id="session-timer" class="session-timer" hidden>00:00</p>
-
-                    </form>
-                </div>
-
-            </div>
-
-            <div class="stats-grid period-stats">
-                <div class="stat-card">
-                    <div class="stat-top"><span class="stat-label">AVERAGE DAILY FOCUS</span></div>
-                    <h2>{{ average_daily_focus|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Average focus in each day with sessions</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top"><span class="stat-label">AVERAGE WEEKLY FOCUS</span></div>
-                    <h2>{{ average_weekly_focus|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Average focus by calendar week</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top"><span class="stat-label">AVERAGE MONTHLY FOCUS</span></div>
-                    <h2>{{ average_monthly_focus|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Average focus by calendar month</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top"><span class="stat-label">AVERAGE YEARLY FOCUS</span></div>
-                    <h2>{{ average_yearly_focus|round(1) }} <small>min</small></h2>
-                    <p class="stat-description">Average focus by calendar year</p>
-                </div>
-            </div>
-
-            <!-- Subject breakdown and achievements -->
-            <div class="lower-grid">
-
-                <div class="panel" id="subjects">
-                    <div class="panel-heading">
-                        <div>
-                            <h2>Subject Breakdown</h2>
-                            <p>See where you spend your focus time</p>
-                        </div>
-                    </div>
-
-                    {% if subjects %}
-                        {% for subject in subjects %}
-                            <div class="subject-row">
-                                <div class="subject-info">
-                                    <span class="subject-dot"></span>
-                                    <span>{{ subject.name }}</span>
-                                    <strong>{{ subject.focus_minutes }} min</strong>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill subject-fill"
-                                        style="width: {{ subject.bar_width }}%"></div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    {% else %}
-                        <p class="empty-message">Your subject totals will appear after your first session.</p>
-                    {% endif %}
-
-                </div>
-
-                <!-- Achievements -->
-                <div class="panel" id="achievements">
-                    <div class="panel-heading">
-                        <div>
-                            <h2>Your Achievements</h2>
-                            <p>Keep building your focus habit</p>
-                        </div>
-                    </div>
-
-                    <div class="achievement-item">
-                        <div class="achievement-icon">1</div>
-                        <div>
-                            <strong>First Steps</strong>
-                            <p>Complete your first focus session</p>
-                        </div>
-                        <span class="{{ 'unlocked' if first_steps_unlocked else 'locked' }}">
-                            {{ 'Unlocked' if first_steps_unlocked else 'Locked' }}
-                        </span>
-                    </div>
-
-                    <div class="achievement-item">
-                        <div class="achievement-icon">2</div>
-                        <div>
-                            <strong>Consistent Learner</strong>
-                            <p>Complete 5 focus sessions</p>
-                        </div>
-                        <span class="{{ 'unlocked' if consistent_unlocked else 'locked' }}">
-                            {{ 'Unlocked' if consistent_unlocked else 'Locked' }}
-                        </span>
-                    </div>
-
-                    <div class="achievement-item">
-                        <div class="achievement-icon">3</div>
-                        <div>
-                            <strong>Focus Champion</strong>
-                            <p>Reach 300 focus minutes</p>
-                        </div>
-                        <span class="{{ 'unlocked' if champion_unlocked else 'locked' }}">
-                            {{ 'Unlocked' if champion_unlocked else 'Locked' }}
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <footer class="footer">
-    <p>Focus Forge - Smart Study Focus &amp; Productivity Tracker</p>
-    <p>Built with Flask, OpenCV &amp; Matplotlib | Academic Group Project</p>
-    <p>&copy; 2026 Focus Forge. All rights reserved.</p>
-            </footer>
-
-        </div>
-    </div>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
-</html>
+| Member | Contribution |
+| --- | --- |
+| Amish Srivastava | Led the core Python development, built the app with Flask and handled backend functionality |
+| Aryan Raj | Suggested initial project ideas, helped plan the app and worked on the early Python structure |
+| Yashraj Kaushik | Prepared the project presentation and wrote this README |
+| Vineet Gupta | Contributed project ideas and assisted in developing the HTML structure |
